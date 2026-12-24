@@ -2,18 +2,18 @@
 # Usage: pip install -r requirements.txt
 
 # Base ----------------------------------------
-ultralytics>=8.3.233
-opencv-python>=4.12.0
-pillow>=12.0.0
-requests>=2.32.0
+ultralytics>=8.4.255
+opencv-python>=5.1.0.95
+pillow>=13.0.0
+requests>=2.34.2
 
 # Data Science & Visualization ----------------------------------------
-numpy>=2.2.6
-pandas>=2.3.3
-matplotlib>=3.10.7
+numpy>=2.5.5
+pandas>=3.1.2
+matplotlib>=3.11.2
 seaborn>=0.13.2
-pyyaml>=6.0.3
-scipy>=1.4.1
+pyyaml>=6.0.5
+scipy>=1.18.1
 
 # Deep Learning (installed as ultralytics dependencies) -----------------
 # torch>=2.2.2  # Automatically installed with ultralytics
