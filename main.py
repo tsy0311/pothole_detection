@@ -865,12 +865,12 @@ Developed with:
                 lines = results.decode("utf-8", errors="ignore").strip().splitlines()
                 
                 # Parse MAC addresses (simplified - may need OS-specific parsing)
-                mac_pattern = r'([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})'
+                mac_pattern = r'(?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}'
                 for line in lines:
                     # Look for MAC address pattern (XX:XX:XX:XX:XX:XX)
                     matches = re.findall(mac_pattern, line)
                     if matches:
-                        mac = ''.join(matches[0][:-1]) + matches[0][-1]
+                        mac = matches[0].replace('-', ':').lower()
                         if mac not in mac_addresses:
                             mac_addresses.append(mac)
                 
@@ -884,10 +884,12 @@ Developed with:
             return None, None
 
         wifi_data = [{"macAddress": mac} for mac in wifi_mac_addresses]
-        url = f"https://www.googleapis.com/geolocation/v1/geolocate?key={self.google_api_key}"
+        url = "https://www.googleapis.com/geolocation/v1/geolocate"
+        # Header, not query string: request errors log the URL.
+        headers = {"X-Goog-Api-Key": self.google_api_key}
 
         try:
-            response = requests.post(url, json={"wifiAccessPoints": wifi_data}, timeout=5)
+            response = requests.post(url, headers=headers, json={"wifiAccessPoints": wifi_data}, timeout=5)
             response.raise_for_status()
             response_data = response.json()
 
